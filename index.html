@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 тренировок: набор массы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEFEE; --card:#F8FAF9; --ink:#172026; --muted:#566067; --rule:#C7CECC;
+  --plate:#1F4FD8; --plate-ink:#FFFFFF; --done:#2F7D4F;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14191C; --card:#1C2327; --ink:#E8ECEB; --muted:#9AA5AB; --rule:#2E383D; --plate:#6F95FF; --plate-ink:#0D1220; --done:#5CC68A;}
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body);}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 64px}
+header{padding:40px 0 18px}
+h1{font:700 clamp(40px,9vw,68px)/.95 var(--display);margin:0 0 14px;letter-spacing:.2px}
+header p{margin:0;max-width:56ch;color:var(--muted)}
+.rules{margin:22px 0 0;padding:16px 18px;background:var(--card);border-left:4px solid var(--plate)}
+.rules p{margin:0 0 8px;max-width:64ch}
+.rules p:last-child{margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--rule);margin:20px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.tab{flex:0 0 auto;min-width:48px;height:48px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+  font:700 24px/1 var(--display);cursor:pointer;border-radius:50%}
+.tab[aria-selected="true"]{background:var(--plate);border-color:var(--plate);color:var(--plate-ink)}
+.tab.done{border-color:var(--done)}
+.tab.done::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--done);margin:2px auto 0}
+.tab:focus-visible,.check input:focus-visible,.wf input:focus-visible{outline:3px solid var(--plate);outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:30px 0 4px}
+.head h2{font:700 clamp(30px,6vw,44px)/1 var(--display);margin:0}
+.head span{color:var(--muted)}
+.check{display:flex;align-items:center;gap:10px;margin:10px 0 6px;cursor:pointer;width:fit-content}
+.check input{width:22px;height:22px;accent-color:var(--done)}
+.ex{background:var(--card);margin:18px 0;padding:18px;border-top:1px solid var(--rule)}
+.ex h3{font:700 28px/1.1 var(--display);margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin-bottom:12px}
+.sr{font:600 21px/1 var(--display);color:var(--muted)}
+.w{display:flex;align-items:baseline;gap:6px}
+.w b{font:700 54px/.9 var(--display);color:var(--plate);font-variant-numeric:tabular-nums}
+.w small{font:600 20px var(--display);color:var(--plate)}
+.w em{font-style:normal;color:var(--muted);font-size:14px;margin-left:4px}
+.wf{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
+.wf input{width:84px;padding:8px 8px;font:600 18px var(--body);border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:6px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.imgs img{width:100%;height:auto;display:block;background:#fff;border-radius:4px}
+.tip{margin:0;color:var(--muted);max-width:60ch}
+.exp{margin:26px 0 0;padding:18px;background:var(--card);border-top:1px solid var(--rule)}
+.exp h3{font:700 28px/1.1 var(--display);margin:0 0 8px}
+.exp p{margin:0 0 12px;color:var(--muted);max-width:60ch}
+.exp textarea{width:100%;min-height:150px;padding:10px;font:400 16px/1.5 var(--body);background:var(--paper);color:var(--ink);border:1.5px solid var(--rule);border-radius:6px;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btns button{padding:12px 18px;border:1.5px solid var(--plate);background:var(--plate);color:var(--plate-ink);font:600 17px var(--body);cursor:pointer;border-radius:6px}
+.btns button.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btns button:focus-visible{outline:3px solid var(--plate);outline-offset:2px}
+.msg{margin-top:10px;min-height:1.4em;color:var(--done);font-weight:600}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0}
+.nav2 button{padding:12px 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 17px var(--body);cursor:pointer;border-radius:6px}
+.nav2 button:disabled{opacity:.35;cursor:default}
+.nav2 button:focus-visible{outline:3px solid var(--plate);outline-offset:2px}
+.prog{margin:40px 0 0;padding-top:24px;border-top:1px solid var(--rule)}
+.prog h2{font:700 32px/1 var(--display);margin:0 0 10px}
+.prog p,.prog li{max-width:64ch}
+footer{margin-top:36px;color:var(--muted);font-size:14px}
+footer a{color:inherit}
+@media (max-width:520px){.ex{padding:14px}.w b{font-size:46px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>10 тренировок<br>на набор массы</h1>
+  <p>Два занятия в неделю, пять недель. Три тренировки по кругу: 1-2-3-1-2-3-1-2-3-1. Вес растёт медленно и только когда техника чистая.</p>
+  <div class="rules">
+    <p><b>Как работать с весом.</b> Целевой вес в карточке — ориентир. Первый подход каждого упражнения можно сделать полегче как разминочный. В конце каждого подхода должно оставаться 2-3 повторения в запасе.</p>
+    <p><b>Если ориентир не подходит.</b> Не добрал до 10 повторений — на следующей тренировке останься на прежнем весе. Все подходы по 12 и ещё легко — прибавь минимальный шаг.</p>
+    <p><b>Стоп-сигналы.</b> Острая боль, слабость в руке или ограничение движения в суставе, головокружение: прекращай упражнение. Если щёлкающие плечи начнут болеть, нужен ортопед.</p>
+  </div>
+</header>
+
+<nav aria-label="Выбор тренировки"><div class="tabs" id="tabs" role="tablist"></div></nav>
+<main id="view" aria-live="polite"></main>
+
+<section class="prog">
+  <h2>Что дальше</h2>
+  <p>После десятой тренировки сравни свои записи в полях «Факт» с целевыми весами. Если большинство упражнений шло легко, можно переходить на программу потяжелее или искать тренера, как ты и планировал.</p>
+</section>
+
+<footer>
+  Иллюстрации — база <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (Unlicense, общественное достояние).
+  Заметки о весах и выполненных тренировках хранятся только в этом браузере.
+</footer>
+</div>
+
+<script>
+const W = [{"n": 1, "week": 1, "type": "Ноги, спина, грудь, плечи", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Жим ногами", "img": ["leg_press_0", "leg_press_1"], "tip": "Поясница прижата к спинке, колени смотрят туда же, куда носки. Наверху колени не выпрямляй до конца.", "sets": 3, "reps": "10-12", "w": "55", "per": null, "sec": null, "key": "legpress"}, {"name": "Тяга верхнего блока к груди", "img": ["wide_grip_lat_pulldown_0", "wide_grip_lat_pulldown_1"], "tip": "Тяни локти вниз и к бокам, плечи не поднимай к ушам. Корпус почти неподвижен.", "sets": 3, "reps": "10-12", "w": "40", "per": null, "sec": null, "key": "lat"}, {"name": "Жим от груди в тренажёре", "img": ["leverage_chest_press_0", "leverage_chest_press_1"], "tip": "Плавно, без рывков. Плечи опущены и отведены назад, внизу не растягивай плечи слишком глубоко.", "sets": 3, "reps": "10-12", "w": "22.5", "per": null, "sec": null, "key": "chest"}, {"name": "Жим гантелей сидя на плечи", "img": ["dumbbell_shoulder_press_0", "dumbbell_shoulder_press_1"], "tip": "Спина прижата к спинке, гантели над плечами. Если плечо щёлкает с дискомфортом, пропусти упражнение.", "sets": 2, "reps": "10-12", "w": "12.5", "per": "каждая гантель", "sec": null, "key": "shoulder"}, {"name": "Планка", "img": ["plank_0", "plank_1"], "tip": "Тело прямой линией, таз не провисает и не торчит вверх. Дыши ровно.", "sets": 2, "reps": null, "w": null, "per": null, "sec": 45, "key": "plank"}]}, {"n": 2, "week": 1, "type": "Тяга и всё тело", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Приседание с гантелью у груди", "img": ["goblet_squat_0", "goblet_squat_1"], "tip": "Гантель у груди, локти внутри колен, спина прямая. Опускайся так глубоко, как позволяет техника.", "sets": 3, "reps": "10-12", "w": "15", "per": "одна гантель", "sec": null, "key": "goblet"}, {"name": "Жим от груди в тренажёре", "img": ["leverage_chest_press_0", "leverage_chest_press_1"], "tip": "Плавно, без рывков. Плечи опущены и отведены назад, внизу не растягивай плечи слишком глубоко.", "sets": 3, "reps": "10-12", "w": "25", "per": null, "sec": null, "key": "chest"}, {"name": "Тяга верхнего блока к груди", "img": ["wide_grip_lat_pulldown_0", "wide_grip_lat_pulldown_1"], "tip": "Тяни локти вниз и к бокам, плечи не поднимай к ушам. Корпус почти неподвижен.", "sets": 3, "reps": "10-12", "w": "40", "per": null, "sec": null, "key": "lat"}, {"name": "Тяга нижнего блока сидя", "img": ["seated_cable_rows_0", "seated_cable_rows_1"], "tip": "Спина прямая, тяни рукоять к животу, лопатки сводятся. Не раскачивай корпус.", "sets": 3, "reps": "12-15", "w": "40", "per": null, "sec": null, "key": "row"}, {"name": "Жим гантелей сидя на плечи", "img": ["dumbbell_shoulder_press_0", "dumbbell_shoulder_press_1"], "tip": "Спина прижата к спинке, гантели над плечами. Если плечо щёлкает с дискомфортом, пропусти упражнение.", "sets": 2, "reps": "10-12", "w": "12.5", "per": "каждая гантель", "sec": null, "key": "shoulder"}, {"name": "Планка", "img": ["plank_0", "plank_1"], "tip": "Тело прямой линией, таз не провисает и не торчит вверх. Дыши ровно.", "sets": 2, "reps": null, "w": null, "per": null, "sec": 45, "key": "plank"}]}, {"n": 3, "week": 2, "type": "Ноги и спина", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Жим ногами", "img": ["leg_press_0", "leg_press_1"], "tip": "Поясница прижата к спинке, колени смотрят туда же, куда носки. Наверху колени не выпрямляй до конца.", "sets": 3, "reps": "10-12", "w": "55", "per": null, "sec": null, "key": "legpress"}, {"name": "Румынская тяга с гантелями", "img": ["stiff_legged_dumbbell_deadlift_0", "stiff_legged_dumbbell_deadlift_1"], "tip": "Колени чуть согнуты и не меняют угол. Таз уходит назад, гантели скользят вдоль ног, спина прямая.", "sets": 3, "reps": "10-12", "w": "10", "per": "каждая гантель", "sec": null, "key": "rdl"}, {"name": "Жим от груди в тренажёре", "img": ["leverage_chest_press_0", "leverage_chest_press_1"], "tip": "Плавно, без рывков. Плечи опущены и отведены назад, внизу не растягивай плечи слишком глубоко.", "sets": 2, "reps": "10-12", "w": "25", "per": null, "sec": null, "key": "chest"}, {"name": "Тяга гантели одной рукой", "img": ["one_arm_dumbbell_row_0", "one_arm_dumbbell_row_1"], "tip": "Колено и ладонь на скамье, спина ровная. Тяни локоть к тазу, корпус не крути.", "sets": 3, "reps": "10-12", "w": "14", "per": "на каждую руку", "sec": null, "key": "oarow"}, {"name": "Боковая планка", "img": ["side_bridge_0", "side_bridge_1"], "tip": "Локоть под плечом, тело прямой линией. Тяжело: поставь нижнее колено на пол.", "sets": 2, "reps": null, "w": null, "per": "на каждую сторону", "sec": 25, "key": "sideplank"}]}, {"n": 4, "week": 2, "type": "Ноги, спина, грудь, плечи", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Жим ногами", "img": ["leg_press_0", "leg_press_1"], "tip": "Поясница прижата к спинке, колени смотрят туда же, куда носки. Наверху колени не выпрямляй до конца.", "sets": 3, "reps": "10-12", "w": "60", "per": null, "sec": null, "key": "legpress"}, {"name": "Тяга верхнего блока к груди", "img": ["wide_grip_lat_pulldown_0", "wide_grip_lat_pulldown_1"], "tip": "Тяни локти вниз и к бокам, плечи не поднимай к ушам. Корпус почти неподвижен.", "sets": 3, "reps": "10-12", "w": "45", "per": null, "sec": null, "key": "lat"}, {"name": "Жим лёжа со штангой", "img": ["barbell_bench_press_0", "barbell_bench_press_1"], "tip": "Лопатки сведены и прижаты к скамье, стопы на полу. Гриф опускай к низу груди, локти примерно под 45° к корпусу. Упоры в стойке выставь заранее, на первых разах попроси подстраховать.", "sets": 2, "reps": "8-10", "w": "20", "per": "вес штанги с грифом", "sec": null, "key": "bench"}, {"name": "Жим гантелей сидя на плечи", "img": ["dumbbell_shoulder_press_0", "dumbbell_shoulder_press_1"], "tip": "Спина прижата к спинке, гантели над плечами. Если плечо щёлкает с дискомфортом, пропусти упражнение.", "sets": 2, "reps": "10-12", "w": "14", "per": "каждая гантель", "sec": null, "key": "shoulder"}, {"name": "Планка", "img": ["plank_0", "plank_1"], "tip": "Тело прямой линией, таз не провисает и не торчит вверх. Дыши ровно.", "sets": 2, "reps": null, "w": null, "per": null, "sec": 50, "key": "plank"}]}, {"n": 5, "week": 3, "type": "Тяга и всё тело", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Приседание с гантелью у груди", "img": ["goblet_squat_0", "goblet_squat_1"], "tip": "Гантель у груди, локти внутри колен, спина прямая. Опускайся так глубоко, как позволяет техника.", "sets": 3, "reps": "10-12", "w": "17.5", "per": "одна гантель", "sec": null, "key": "goblet"}, {"name": "Жим от груди в тренажёре", "img": ["leverage_chest_press_0", "leverage_chest_press_1"], "tip": "Плавно, без рывков. Плечи опущены и отведены назад, внизу не растягивай плечи слишком глубоко.", "sets": 3, "reps": "10-12", "w": "27.5", "per": null, "sec": null, "key": "chest"}, {"name": "Тяга верхнего блока к груди", "img": ["wide_grip_lat_pulldown_0", "wide_grip_lat_pulldown_1"], "tip": "Тяни локти вниз и к бокам, плечи не поднимай к ушам. Корпус почти неподвижен.", "sets": 3, "reps": "10-12", "w": "45", "per": null, "sec": null, "key": "lat"}, {"name": "Тяга нижнего блока сидя", "img": ["seated_cable_rows_0", "seated_cable_rows_1"], "tip": "Спина прямая, тяни рукоять к животу, лопатки сводятся. Не раскачивай корпус.", "sets": 3, "reps": "12-15", "w": "45", "per": null, "sec": null, "key": "row"}, {"name": "Жим гантелей сидя на плечи", "img": ["dumbbell_shoulder_press_0", "dumbbell_shoulder_press_1"], "tip": "Спина прижата к спинке, гантели над плечами. Если плечо щёлкает с дискомфортом, пропусти упражнение.", "sets": 2, "reps": "10-12", "w": "14", "per": "каждая гантель", "sec": null, "key": "shoulder"}, {"name": "Планка", "img": ["plank_0", "plank_1"], "tip": "Тело прямой линией, таз не провисает и не торчит вверх. Дыши ровно.", "sets": 2, "reps": null, "w": null, "per": null, "sec": 50, "key": "plank"}]}, {"n": 6, "week": 3, "type": "Ноги и спина", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Жим ногами", "img": ["leg_press_0", "leg_press_1"], "tip": "Поясница прижата к спинке, колени смотрят туда же, куда носки. Наверху колени не выпрямляй до конца.", "sets": 3, "reps": "10-12", "w": "60", "per": null, "sec": null, "key": "legpress"}, {"name": "Румынская тяга с гантелями", "img": ["stiff_legged_dumbbell_deadlift_0", "stiff_legged_dumbbell_deadlift_1"], "tip": "Колени чуть согнуты и не меняют угол. Таз уходит назад, гантели скользят вдоль ног, спина прямая.", "sets": 3, "reps": "10-12", "w": "12.5", "per": "каждая гантель", "sec": null, "key": "rdl"}, {"name": "Жим от груди в тренажёре", "img": ["leverage_chest_press_0", "leverage_chest_press_1"], "tip": "Плавно, без рывков. Плечи опущены и отведены назад, внизу не растягивай плечи слишком глубоко.", "sets": 2, "reps": "10-12", "w": "27.5", "per": null, "sec": null, "key": "chest"}, {"name": "Тяга гантели одной рукой", "img": ["one_arm_dumbbell_row_0", "one_arm_dumbbell_row_1"], "tip": "Колено и ладонь на скамье, спина ровная. Тяни локоть к тазу, корпус не крути.", "sets": 3, "reps": "10-12", "w": "16", "per": "на каждую руку", "sec": null, "key": "oarow"}, {"name": "Боковая планка", "img": ["side_bridge_0", "side_bridge_1"], "tip": "Локоть под плечом, тело прямой линией. Тяжело: поставь нижнее колено на пол.", "sets": 2, "reps": null, "w": null, "per": "на каждую сторону", "sec": 30, "key": "sideplank"}]}, {"n": 7, "week": 4, "type": "Ноги, спина, грудь, плечи", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Жим ногами", "img": ["leg_press_0", "leg_press_1"], "tip": "Поясница прижата к спинке, колени смотрят туда же, куда носки. Наверху колени не выпрямляй до конца.", "sets": 3, "reps": "10-12", "w": "65", "per": null, "sec": null, "key": "legpress"}, {"name": "Тяга верхнего блока к груди", "img": ["wide_grip_lat_pulldown_0", "wide_grip_lat_pulldown_1"], "tip": "Тяни локти вниз и к бокам, плечи не поднимай к ушам. Корпус почти неподвижен.", "sets": 3, "reps": "10-12", "w": "50", "per": null, "sec": null, "key": "lat"}, {"name": "Жим лёжа со штангой", "img": ["barbell_bench_press_0", "barbell_bench_press_1"], "tip": "Лопатки сведены и прижаты к скамье, стопы на полу. Гриф опускай к низу груди, локти примерно под 45° к корпусу. Упоры в стойке выставь заранее, на первых разах попроси подстраховать.", "sets": 3, "reps": "8-10", "w": "27.5", "per": "вес штанги с грифом", "sec": null, "key": "bench"}, {"name": "Жим гантелей сидя на плечи", "img": ["dumbbell_shoulder_press_0", "dumbbell_shoulder_press_1"], "tip": "Спина прижата к спинке, гантели над плечами. Если плечо щёлкает с дискомфортом, пропусти упражнение.", "sets": 2, "reps": "10-12", "w": "15", "per": "каждая гантель", "sec": null, "key": "shoulder"}, {"name": "Планка", "img": ["plank_0", "plank_1"], "tip": "Тело прямой линией, таз не провисает и не торчит вверх. Дыши ровно.", "sets": 2, "reps": null, "w": null, "per": null, "sec": 55, "key": "plank"}]}, {"n": 8, "week": 4, "type": "Тяга и всё тело", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Приседание с гантелью у груди", "img": ["goblet_squat_0", "goblet_squat_1"], "tip": "Гантель у груди, локти внутри колен, спина прямая. Опускайся так глубоко, как позволяет техника.", "sets": 3, "reps": "10-12", "w": "20", "per": "одна гантель", "sec": null, "key": "goblet"}, {"name": "Жим от груди в тренажёре", "img": ["leverage_chest_press_0", "leverage_chest_press_1"], "tip": "Плавно, без рывков. Плечи опущены и отведены назад, внизу не растягивай плечи слишком глубоко.", "sets": 3, "reps": "10-12", "w": "30", "per": null, "sec": null, "key": "chest"}, {"name": "Тяга верхнего блока к груди", "img": ["wide_grip_lat_pulldown_0", "wide_grip_lat_pulldown_1"], "tip": "Тяни локти вниз и к бокам, плечи не поднимай к ушам. Корпус почти неподвижен.", "sets": 3, "reps": "10-12", "w": "50", "per": null, "sec": null, "key": "lat"}, {"name": "Тяга нижнего блока сидя", "img": ["seated_cable_rows_0", "seated_cable_rows_1"], "tip": "Спина прямая, тяни рукоять к животу, лопатки сводятся. Не раскачивай корпус.", "sets": 3, "reps": "12-15", "w": "50", "per": null, "sec": null, "key": "row"}, {"name": "Жим гантелей сидя на плечи", "img": ["dumbbell_shoulder_press_0", "dumbbell_shoulder_press_1"], "tip": "Спина прижата к спинке, гантели над плечами. Если плечо щёлкает с дискомфортом, пропусти упражнение.", "sets": 2, "reps": "10-12", "w": "15", "per": "каждая гантель", "sec": null, "key": "shoulder"}, {"name": "Планка", "img": ["plank_0", "plank_1"], "tip": "Тело прямой линией, таз не провисает и не торчит вверх. Дыши ровно.", "sets": 2, "reps": null, "w": null, "per": null, "sec": 55, "key": "plank"}]}, {"n": 9, "week": 5, "type": "Ноги и спина", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Жим ногами", "img": ["leg_press_0", "leg_press_1"], "tip": "Поясница прижата к спинке, колени смотрят туда же, куда носки. Наверху колени не выпрямляй до конца.", "sets": 3, "reps": "10-12", "w": "65", "per": null, "sec": null, "key": "legpress"}, {"name": "Румынская тяга с гантелями", "img": ["stiff_legged_dumbbell_deadlift_0", "stiff_legged_dumbbell_deadlift_1"], "tip": "Колени чуть согнуты и не меняют угол. Таз уходит назад, гантели скользят вдоль ног, спина прямая.", "sets": 3, "reps": "10-12", "w": "15", "per": "каждая гантель", "sec": null, "key": "rdl"}, {"name": "Жим от груди в тренажёре", "img": ["leverage_chest_press_0", "leverage_chest_press_1"], "tip": "Плавно, без рывков. Плечи опущены и отведены назад, внизу не растягивай плечи слишком глубоко.", "sets": 2, "reps": "10-12", "w": "30", "per": null, "sec": null, "key": "chest"}, {"name": "Тяга гантели одной рукой", "img": ["one_arm_dumbbell_row_0", "one_arm_dumbbell_row_1"], "tip": "Колено и ладонь на скамье, спина ровная. Тяни локоть к тазу, корпус не крути.", "sets": 3, "reps": "10-12", "w": "18", "per": "на каждую руку", "sec": null, "key": "oarow"}, {"name": "Боковая планка", "img": ["side_bridge_0", "side_bridge_1"], "tip": "Локоть под плечом, тело прямой линией. Тяжело: поставь нижнее колено на пол.", "sets": 2, "reps": null, "w": null, "per": "на каждую сторону", "sec": 35, "key": "sideplank"}]}, {"n": 10, "week": 5, "type": "Ноги, спина, грудь, плечи", "items": [{"name": "Велотренажёр", "img": [], "tip": "Лёгкий темп, пульс ровный, можно говорить.", "sets": 1, "reps": "7 мин", "w": null, "per": null, "sec": null, "key": "bike"}, {"name": "Жим ногами", "img": ["leg_press_0", "leg_press_1"], "tip": "Поясница прижата к спинке, колени смотрят туда же, куда носки. Наверху колени не выпрямляй до конца.", "sets": 3, "reps": "10-12", "w": "70", "per": null, "sec": null, "key": "legpress"}, {"name": "Тяга верхнего блока к груди", "img": ["wide_grip_lat_pulldown_0", "wide_grip_lat_pulldown_1"], "tip": "Тяни локти вниз и к бокам, плечи не поднимай к ушам. Корпус почти неподвижен.", "sets": 3, "reps": "10-12", "w": "55", "per": null, "sec": null, "key": "lat"}, {"name": "Жим лёжа со штангой", "img": ["barbell_bench_press_0", "barbell_bench_press_1"], "tip": "Лопатки сведены и прижаты к скамье, стопы на полу. Гриф опускай к низу груди, локти примерно под 45° к корпусу. Упоры в стойке выставь заранее, на первых разах попроси подстраховать.", "sets": 3, "reps": "8-10", "w": "32.5", "per": "вес штанги с грифом", "sec": null, "key": "bench"}, {"name": "Жим гантелей сидя на плечи", "img": ["dumbbell_shoulder_press_0", "dumbbell_shoulder_press_1"], "tip": "Спина прижата к спинке, гантели над плечами. Если плечо щёлкает с дискомфортом, пропусти упражнение.", "sets": 2, "reps": "10-12", "w": "16", "per": "каждая гантель", "sec": null, "key": "shoulder"}, {"name": "Планка", "img": ["plank_0", "plank_1"], "tip": "Тело прямой линией, таз не провисает и не торчит вверх. Дыши ровно.", "sets": 2, "reps": null, "w": null, "per": null, "sec": 60, "key": "plank"}]}];
+const LS = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
+const tabs = document.getElementById('tabs');
+const view = document.getElementById('view');
+let cur = 1;
+
+function isDone(n){ return LS.get('done'+n)==='1'; }
+
+function renderTabs(){
+  tabs.innerHTML='';
+  W.forEach(w=>{
+    const b=document.createElement('button');
+    b.className='tab'+(isDone(w.n)?' done':'');
+    b.textContent=w.n;
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected', w.n===cur);
+    b.setAttribute('aria-label','Тренировка '+w.n+(isDone(w.n)?', выполнена':''));
+    b.onclick=()=>go(w.n);
+    tabs.appendChild(b);
+  });
+  const sel=tabs.querySelector('[aria-selected="true"]');
+  if(sel) sel.scrollIntoView({inline:'center',block:'nearest'});
+}
+
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
+
+function fmtW(s){ return String(s).trim().replace('.',','); }
+function buildText(w){
+  const d=new Date().toLocaleDateString('ru-RU');
+  const lines=['Тренировка '+w.n+', '+d];
+  w.items.forEach((it,idx)=>{
+    let line='— '+it.name+': ';
+    if(it.reps==='7 мин'){ line+='7 мин'; }
+    else {
+      line+=it.sets+' × '+(it.sec? it.sec+' сек' : it.reps);
+      if(it.w){
+        const fact=(LS.get('fact'+w.n+'_'+idx)||'').trim();
+        line+=' × '+fmtW(fact||it.w)+'кг';
+      } else if(it.sec && it.per){ line+=' ('+it.per+')'; }
+    }
+    lines.push(line);
+  });
+  return lines.join('\n');
+}
+function renderExport(w){
+  const box=el('section','exp');
+  box.appendChild(el('h3',null,'Итог тренировки'));
+  box.appendChild(el('p',null,'Берётся вес из поля «Факт». Если поле пустое, подставляется целевой вес.'));
+  const ta=document.createElement('textarea'); ta.readOnly=true; ta.value=buildText(w);
+  ta.setAttribute('aria-label','Текст для экспорта');
+  box.appendChild(ta);
+  const msg=el('div','msg'); msg.setAttribute('role','status');
+  const btns=el('div','btns');
+  const refresh=()=>{ ta.value=buildText(w); };
+  if(navigator.share){
+    const sb=el('button',null,'Отправить в заметки');
+    sb.onclick=async()=>{ refresh(); try{ await navigator.share({text:ta.value}); }catch(e){} };
+    btns.appendChild(sb);
+  }
+  const cb=el('button', navigator.share?'alt':null,'Скопировать');
+  cb.onclick=async()=>{
+    refresh();
+    try{ await navigator.clipboard.writeText(ta.value); msg.textContent='Скопировано'; }
+    catch(e){ ta.focus(); ta.select(); try{ document.execCommand('copy'); msg.textContent='Скопировано'; }catch(_){ msg.textContent='Выдели текст и скопируй вручную'; } }
+  };
+  const rb=el('button','alt','Обновить текст');
+  rb.onclick=()=>{ refresh(); msg.textContent='Текст обновлён'; };
+  btns.appendChild(cb); btns.appendChild(rb);
+  box.appendChild(btns); box.appendChild(msg);
+  view.appendChild(box);
+}
+
+function renderView(){
+  const w=W[cur-1];
+  view.innerHTML='';
+  const head=el('div','head');
+  head.appendChild(el('h2',null,'Тренировка '+w.n));
+  head.appendChild(el('span',null,w.type+', неделя '+w.week));
+  view.appendChild(head);
+
+  const lab=el('label','check');
+  const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=isDone(w.n);
+  cb.onchange=()=>{ LS.set('done'+w.n, cb.checked?'1':'0'); renderTabs(); };
+  lab.appendChild(cb); lab.appendChild(document.createTextNode('Выполнено'));
+  view.appendChild(lab);
+
+  w.items.forEach((it,idx)=>{
+    const card=el('section','ex');
+    card.appendChild(el('h3',null,it.name));
+    const row=el('div','row');
+    let sr = it.sets+' × '+(it.sec? it.sec+' сек' : it.reps);
+    if(it.reps==='7 мин') sr='7 минут';
+    row.appendChild(el('div','sr',sr));
+    if(it.w){
+      row.appendChild(el('div','w','<b>'+it.w.replace('.',',')+'</b><small>кг</small>'+(it.per?'<em>'+it.per+'</em>':'')));
+      const wf=el('label','wf','Факт, кг ');
+      const inp=document.createElement('input'); inp.type='text'; inp.inputMode='decimal';
+      const key='fact'+w.n+'_'+idx;
+      inp.value=LS.get(key)||'';
+      inp.oninput=()=>LS.set(key,inp.value);
+      wf.appendChild(inp); row.appendChild(wf);
+    } else if(it.sec && it.per){
+      row.appendChild(el('div','w','<em style="margin:0">'+it.per+'</em>'));
+    }
+    card.appendChild(row);
+    if(it.img.length){
+      const g=el('div','imgs');
+      it.img.forEach((s,i)=>{
+        const im=document.createElement('img');
+        im.src='img/'+s+'.jpg'; im.loading='lazy';
+        im.alt=it.name+(i===0?': начальное положение':': конечное положение');
+        g.appendChild(im);
+      });
+      card.appendChild(g);
+    }
+    card.appendChild(el('p','tip',it.tip));
+    view.appendChild(card);
+  });
+
+  renderExport(w);
+
+  const n2=el('div','nav2');
+  const prev=el('button',null,'Назад'); prev.disabled=cur===1; prev.onclick=()=>go(cur-1);
+  const next=el('button',null,'Дальше'); next.disabled=cur===W.length; next.onclick=()=>go(cur+1);
+  n2.appendChild(prev); n2.appendChild(next);
+  view.appendChild(n2);
+}
+
+function go(n){
+  cur=n;
+  history.replaceState(null,'','#w'+n);
+  renderTabs(); renderView();
+  window.scrollTo({top: document.querySelector('nav').offsetTop, behavior:'auto'});
+}
+
+(function(){
+  const m=/^#w(\d+)$/.exec(location.hash);
+  if(m && +m[1]>=1 && +m[1]<=W.length) cur=+m[1];
+  else { const first=W.find(w=>!isDone(w.n)); if(first) cur=first.n; }
+  renderTabs(); renderView();
+})();
+</script>
+</body>
+</html>
